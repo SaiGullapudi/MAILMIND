@@ -106,16 +106,27 @@
 
             <div class="topbar-right">
 
-                
+                <div class="notification-wrapper">
 
-                   
+                    <button class="icon-btn"
+                            id="notificationBtn"
+                            title="Notifications">
+                        ♧
+                        <span class="notification-count"
+                              id="notificationCount">0</span>
+                    </button>
 
-                  
-                       
+                    <div class="notification-panel"
+                         id="notificationPanel">
 
-                       
+                        <div class="notification-header">
+                            <strong>Notifications</strong>
+                            <button id="closeNotifications">×</button>
+                        </div>
+
+                        <div id="notificationList">
                             <p class="empty-state">
-                               
+                                No new notifications.
                             </p>
                         </div>
 
