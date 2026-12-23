@@ -76,36 +76,39 @@ def extract_indeed_job_ids(body):
 
 def is_duplicate_email(email, existing_emails):
 
+    sender = email["from"].lower().strip()
+    body = email["body"].lower().strip()
+
+    # Check Indeed job IDs only once for the new email
+    new_job_ids = extract_indeed_job_ids(body)
+
     for existing in existing_emails:
 
-        same_sender = (
-            email["from"].lower().strip()
-            == existing["from"].lower().strip()
-        )
+        existing_sender = existing["from"].lower().strip()
 
-        if not same_sender:
+        if sender != existing_sender:
             continue
 
+        existing_body = existing["body"].lower().strip()
+
         # Compare Indeed job IDs
-        new_job_ids = extract_indeed_job_ids(email["body"])
-        old_job_ids = extract_indeed_job_ids(existing["body"])
+        old_job_ids = extract_indeed_job_ids(existing_body)
 
         if new_job_ids and old_job_ids:
-
-            common_ids = new_job_ids.intersection(old_job_ids)
-
-            if common_ids:
+            if new_job_ids.intersection(old_job_ids):
                 return True
 
-        # Fallback: compare body similarity
-        body1 = email["body"].lower().strip()
-        body2 = existing["body"].lower().strip()
+        # Skip expensive comparison for very different body lengths
+        if abs(len(body) - len(existing_body)) > 100:
+            continue
 
+        # Compare only the first 3000 characters
         similarity = SequenceMatcher(
             None,
-            body1,
-            body2
-        ).ratio()
+            body[:3000],
+            existing_body[:3000],
+            autojunk=True
+        ).quick_ratio()
 
         if similarity >= 0.90:
             return True
