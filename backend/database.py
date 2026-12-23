@@ -7,13 +7,18 @@ from email.utils import parsedate_to_datetime
 load_dotenv()
 
 def get_db_connection():
-    connection = psycopg2.connect(
-        host=os.getenv("DB_HOST"),
-        database=os.getenv("DB_NAME"),
-        user=os.getenv("DB_USER"),
-        password=os.getenv("DB_PASSWORD"),
-        port=os.getenv("DB_PORT")
-    )
+    database_url = os.getenv("DATABASE_URL")
+
+    if database_url:
+        connection = psycopg2.connect(database_url)
+    else:
+        connection = psycopg2.connect(
+            host=os.getenv("DB_HOST"),
+            database=os.getenv("DB_NAME"),
+            user=os.getenv("DB_USER"),
+            password=os.getenv("DB_PASSWORD"),
+            port=os.getenv("DB_PORT")
+        )
 
     return connection
 
