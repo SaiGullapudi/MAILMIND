@@ -1,0 +1,967 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAILMIND AI | Workspace</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <div>MAILMIND <span>AI</span></div>
+        </div>
+
+        <button class="compose-btn" data-view="compose">
+            <span>＋</span> Compose Email
+        </button>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+
+            <button class="nav-item active" data-view="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+
+            <button class="nav-item" data-view="inbox">
+                <span>✉</span> Inbox
+            </button>
+
+            <button class="nav-item" data-view="sent">
+                <span>➤</span> Sent
+            </button>
+
+            <button class="nav-item" data-view="drafts">
+                <span>▤</span> Drafts
+            </button>
+
+            <button class="nav-item" data-view="updates">
+                <span>◉</span> Updates
+            </button>
+
+            <button class="nav-item" data-view="outbox">
+                <span>↗</span> Outbox
+            </button>
+
+        </nav>
+
+        <p class="nav-heading">PERSONAL</p>
+
+        <nav class="sidebar-nav">
+
+            <button class="nav-item" data-view="profile">
+                <span>♙</span> My Profile
+            </button>
+
+            <button class="nav-item" data-view="settings">
+                <span>⚙</span> Settings
+            </button>
+
+            <button class="nav-item" data-view="assistant">
+                <span>✧</span> AI Assistant
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="connection-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>MAILMIND AI</strong>
+                    <small>Your email companion</small>
+                </div>
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                ⇥ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+    <main class="main-area">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="mobile-menu" id="menuBtn">☰</button>
+
+            <div class="breadcrumb">
+                Workspace <span>/</span>
+                <strong id="pageTitle">Dashboard</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="notification-wrapper">
+
+                    <button class="icon-btn"
+                            id="notificationBtn"
+                            title="Notifications">
+                        ♧
+                        <span class="notification-count"
+                              id="notificationCount">0</span>
+                    </button>
+
+                    <div class="notification-panel"
+                         id="notificationPanel">
+
+                        <div class="notification-header">
+                            <strong>Notifications</strong>
+                            <button id="closeNotifications">×</button>
+                        </div>
+
+                        <div id="notificationList">
+                            <p class="empty-state">
+                                No new notifications.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <button class="profile-shortcut" data-view="profile">
+                    <div class="avatar">U</div>
+                    <span>My Account</span>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <div class="page-content">
+
+
+            <!-- ================= DASHBOARD ================= -->
+
+            <section class="view-section active" id="view-dashboard">
+
+                <!-- WELCOME -->
+                <div class="welcome-section">
+
+                    <div>
+                        <p class="eyebrow">YOUR EMAIL WORKSPACE</p>
+
+                        <h1>Welcome to MAILMIND AI</h1>
+
+                        <p>
+                            Manage your emails smarter with artificial intelligence.
+                        </p>
+                    </div>
+
+                    <button id="syncBtn" class="primary-btn">
+                        ↻ Sync Gmail
+                    </button>
+
+                </div>
+
+
+                <!-- GMAIL CONNECTION -->
+                <div class="connect-banner">
+
+                    <div>
+                        <h3>Connect your Gmail account</h3>
+
+                        <p>
+                            Connect Gmail to fetch and analyze your latest emails.
+                        </p>
+                    </div>
+
+                    <a href="/connect-gmail" class="connect-btn">
+                        Connect Gmail
+                    </a>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Email Overview</h2>
+
+                        <p>
+                            Your email activity at a glance.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">✉</div>
+
+                        <p>Total Emails</p>
+
+                        <h2 id="totalEmails">0</h2>
+
+                        <small>Emails in your workspace</small>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-icon red">!</div>
+
+                        <p>High Priority</p>
+
+                        <h2 id="highPriority">0</h2>
+
+                        <small>Emails needing attention</small>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">✓</div>
+
+                        <p>Action Required</p>
+
+                        <h2 id="actionRequired">0</h2>
+
+                        <small>Tasks waiting for you</small>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">✧</div>
+
+                        <p>AI Analyzed</p>
+
+                        <h2 id="analyzedEmails">0</h2>
+
+                        <small>Emails processed by AI</small>
+                    </div>
+
+                </div>
+
+
+                <!-- INBOX + DEADLINES -->
+                <div class="dashboard-workspace">
+
+
+                    <!-- RECENT INBOX -->
+                    <div class="content-card inbox-preview-card">
+
+                        <div class="card-heading">
+
+                            <div>
+                                <h2>Recent Inbox</h2>
+
+                                <p>
+                                    Your latest received emails.
+                                </p>
+                            </div>
+
+                            <button class="view-all-btn"
+                                    data-view="inbox">
+                                View all →
+                            </button>
+
+                        </div>
+
+                        <div id="dashboardInboxPreview">
+
+                            <p class="empty-state">
+                                Loading recent emails...
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- IMPORTANT DEADLINES -->
+                    <div class="content-card deadlines-card">
+
+                        <div class="card-heading">
+
+                            <div>
+                                <h2>Important Deadlines</h2>
+
+                                <p>
+                                    Emails requiring timely attention.
+                                </p>
+                            </div>
+
+                            <span class="deadline-icon">◷</span>
+
+                        </div>
+
+                        <div id="dashboardDeadlines">
+
+                            <p class="empty-state">
+                                Deadline information will appear here when available.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS + AI INSIGHTS -->
+                <div class="dashboard-lower">
+
+
+                    <div class="content-card">
+
+                        <div class="card-heading">
+
+                            <div>
+                                <h2>Quick Actions</h2>
+
+                                <p>
+                                    Manage your email workspace.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="quick-actions">
+
+                            <button data-view="inbox">
+                                ✉ View Inbox
+                            </button>
+
+                            <button data-view="compose">
+                                ＋ Compose Email
+                            </button>
+
+                            <button data-view="assistant">
+                                ✧ AI Assistant
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="content-card">
+
+                        <div class="card-heading">
+
+                            <div>
+                                <h2>AI Insights</h2>
+
+                                <p>
+                                    Your intelligent email assistant.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="ai-insight">
+
+                            <div class="ai-symbol">✧</div>
+
+                            <div>
+                                <strong>AI email analysis</strong>
+
+                                <p>
+                                    MAILMIND identifies important messages,
+                                    opportunities and required actions.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <p id="dashboardMessage"
+                   class="dashboard-message"></p>
+
+            </section>
+
+
+
+            <!-- ================= INBOX ================= -->
+
+            <section class="view-section" id="view-inbox">
+
+                <div class="page-heading">
+
+                    <h1>Inbox</h1>
+
+                    <p>
+                        All your Gmail messages, organized by AI.
+                    </p>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <div class="email-controls">
+
+                        <input type="search"
+                               id="searchInput"
+                               placeholder="Search emails...">
+
+                        <select id="priorityFilter">
+
+                            <option value="All">All priorities</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+
+                        </select>
+
+
+                        <select id="categoryFilter">
+
+                            <option value="All">All categories</option>
+                            <option value="Job">Job</option>
+                            <option value="Education">Education</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Promotion">Promotion</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div id="emailList"></div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= SENT ================= -->
+
+            <section class="view-section" id="view-sent">
+
+                <div class="page-heading">
+
+                    <h1>Sent Emails</h1>
+
+                    <p>
+                        Messages you have sent.
+                    </p>
+
+                </div>
+
+                <div class="content-card" id="sentContent">
+
+                    <p class="empty-state">
+                        Sent email integration is coming next.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= DRAFTS ================= -->
+
+            <section class="view-section" id="view-drafts">
+
+                <div class="page-heading">
+
+                    <h1>Drafts</h1>
+
+                    <p>
+                        Continue working on unfinished emails.
+                    </p>
+
+                </div>
+
+                <div class="content-card" id="draftContent">
+
+                    <p class="empty-state">
+                        Your saved drafts will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= COMPOSE ================= -->
+
+            <section class="view-section" id="view-compose">
+
+                <div class="page-heading">
+
+                    <h1>Compose Email</h1>
+
+                    <p>
+                        Create a new email message.
+                    </p>
+
+                </div>
+
+
+                <div class="content-card compose-card">
+
+                    <form id="composeForm">
+
+                        <label for="composeTo">To</label>
+
+                        <input type="email"
+                               id="composeTo"
+                               placeholder="Recipient email address"
+                               required>
+
+
+                        <label for="composeSubject">Subject</label>
+
+                        <input type="text"
+                               id="composeSubject"
+                               placeholder="Email subject">
+
+
+                        <label for="composeBody">Message</label>
+
+                        <textarea id="composeBody"
+                                  rows="12"
+                                  placeholder="Write your email..."
+                                  required></textarea>
+
+
+                        <div class="compose-actions">
+
+                            <button type="button"
+                                    id="saveDraftBtn"
+                                    class="secondary-btn">
+                                Save Draft
+                            </button>
+
+                            <button type="submit"
+                                    class="primary-btn">
+                                Send Email ➤
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p id="composeMessage"></p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= UPDATES ================= -->
+
+            <section class="view-section" id="view-updates">
+
+                <div class="page-heading">
+
+                    <h1>Updates</h1>
+
+                    <p>
+                        Promotions, notifications and other updates.
+                    </p>
+
+                </div>
+
+
+                <div class="content-card" id="updatesContent">
+
+                    <p class="empty-state">
+                        Your categorized updates will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= OUTBOX ================= -->
+
+            <section class="view-section" id="view-outbox">
+
+                <div class="page-heading">
+
+                    <h1>Outbox</h1>
+
+                    <p>
+                        Messages waiting to be sent.
+                    </p>
+
+                </div>
+
+
+                <div class="content-card" id="outboxContent">
+
+                    <p class="empty-state">
+                        Your outgoing messages will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= PROFILE ================= -->
+
+            <section class="view-section" id="view-profile">
+
+                <div class="page-heading">
+
+                    <h1>My Profile</h1>
+
+                    <p>
+                        Manage your personal account information.
+                    </p>
+
+                </div>
+
+
+                <div class="content-card profile-card">
+
+                    <div class="profile-avatar">U</div>
+
+                    <h2 id="profileName">
+                        MAILMIND User
+                    </h2>
+
+                    <p id="profileEmail">
+                        Your registered email address
+                    </p>
+
+
+                    <div class="profile-details">
+
+                        <div>
+                            <span>Account</span>
+                            <strong>Registered user</strong>
+                        </div>
+
+                        <div>
+                            <span>Gmail integration</span>
+                            <strong>Manage in Settings</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= SETTINGS ================= -->
+
+            <section class="view-section" id="view-settings">
+
+                <div class="page-heading">
+
+                    <h1>Settings</h1>
+
+                    <p>
+                        Manage your MAILMIND preferences.
+                    </p>
+
+                </div>
+
+
+                <div class="content-card settings-card">
+
+                    <h3>Account</h3>
+
+                    <p>
+                        Manage your account and session.
+                    </p>
+
+                    <button class="secondary-btn"
+                            id="settingsLogoutBtn">
+                        Logout
+                    </button>
+
+
+                    <hr>
+
+
+                    <h3>Gmail Integration</h3>
+
+                    <p>
+                        Connect your Google account to synchronize email.
+                    </p>
+
+                    <a href="/connect-gmail" class="connect-btn">
+                        Connect Gmail
+                    </a>
+
+
+                    <hr>
+
+
+                    <h3>Appearance</h3>
+
+                    <p>
+                        MAILMIND currently uses its default light theme.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ================= AI ASSISTANT ================= -->
+
+            <!-- ================= AI ASSISTANT ================= -->
+
+<section class="view-section" id="view-assistant">
+
+    <div class="page-heading">
+        <h1>AI Assistant</h1>
+        <p>Interact with your emails using voice commands.</p>
+    </div>
+
+    <div class="content-card assistant-card">
+
+        <div class="assistant-icon">✧</div>
+
+        <h2>Your MAILMIND AI Assistant</h2>
+
+        <p>
+            Click the microphone and speak your email command.
+        </p>
+
+        <button class="primary-btn"
+                id="voiceBtn"
+                onclick="startVoiceAssistant()">
+            🎙 Start Voice Assistant
+        </button>
+
+        <p id="voiceStatus">
+            Click the microphone to start listening.
+        </p>
+
+        <div id="voiceOutput"
+             style="margin-top:20px; padding:15px; background:#f3f6fb; border-radius:8px;">
+            Your recognized voice command will appear here.
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- JAVASCRIPT FILES -->
+
+<script src="js/dashboard.js"></script>
+<script src="js/emails.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/voice.js"></script>
+
+
+<script>
+
+// ========================================
+// SINGLE PAGE NAVIGATION
+// ========================================
+
+const navButtons = document.querySelectorAll("[data-view]");
+
+const views = document.querySelectorAll(".view-section");
+
+const pageTitle = document.getElementById("pageTitle");
+
+
+function showView(viewName) {
+
+    views.forEach(view => {
+
+        view.classList.toggle(
+            "active",
+            view.id === "view-" + viewName
+        );
+
+    });
+
+
+    navButtons.forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.view === viewName
+        );
+
+    });
+
+
+    const activeButton = document.querySelector(
+        `.sidebar-nav [data-view="${viewName}"]`
+    );
+
+
+    pageTitle.textContent = activeButton
+        ? activeButton.textContent.trim()
+        : viewName.charAt(0).toUpperCase() + viewName.slice(1);
+
+
+    document.getElementById("sidebar")
+        .classList.remove("sidebar-open");
+
+
+    if (
+        viewName === "inbox" &&
+        typeof loadEmails === "function"
+    ) {
+
+        loadEmails();
+
+    }
+
+    if (
+    viewName === "sent" &&
+    typeof loadSentEmails === "function"
+    ) {
+       
+    loadSentEmails();
+    }
+
+    if (
+    viewName === "drafts" &&
+    typeof loadDrafts === "function"
+    ) {
+    loadDrafts();
+    }
+
+    if (
+    viewName === "outbox" &&
+    typeof loadOutbox === "function"
+    ) {
+    loadOutbox();
+    }
+
+}
+
+
+// Navigation event listeners
+
+navButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        showView(button.dataset.view);
+
+    });
+
+});
+
+
+
+// ========================================
+// MOBILE SIDEBAR
+// ========================================
+
+document.getElementById("menuBtn")
+    .addEventListener("click", () => {
+
+        document.getElementById("sidebar")
+            .classList.toggle("sidebar-open");
+
+    });
+
+
+
+// ========================================
+// LOGOUT
+// ========================================
+
+async function logoutUser() {
+
+    try {
+
+        await fetch("/logout", {
+
+            method: "POST",
+
+            credentials: "include"
+
+        });
+
+    } catch (error) {
+
+        console.error("Logout error:", error);
+
+    }
+
+    window.location.href = "/";
+
+}
+
+
+
+// ========================================
+// NOTIFICATION PANEL UI
+// ========================================
+
+const notificationBtn = document.getElementById(
+    "notificationBtn"
+);
+
+const notificationPanel = document.getElementById(
+    "notificationPanel"
+);
+
+const closeNotifications = document.getElementById(
+    "closeNotifications"
+);
+
+
+notificationBtn.addEventListener("click", () => {
+
+    notificationPanel.classList.toggle("show");
+
+});
+
+
+closeNotifications.addEventListener("click", () => {
+
+    notificationPanel.classList.remove("show");
+
+});
+
+
+document.addEventListener("click", (event) => {
+
+    if (
+        !event.target.closest(".notification-wrapper")
+    ) {
+
+        notificationPanel.classList.remove("show");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

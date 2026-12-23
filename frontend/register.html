@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAILMIND AI | Register</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card">
+
+            <div class="logo">MAILMIND<span> AI</span></div>
+
+            <h1>Create Account</h1>
+            <p class="subtitle">Start managing your emails intelligently.</p>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Create a password" required>
+                </div>
+
+                <button type="submit" id="registerBtn">Create Account</button>
+
+                <p id="message"></p>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="/">Login</a>
+            </p>
+
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

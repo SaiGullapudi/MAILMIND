@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAILMIND AI | Email Inbox</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <header class="dashboard-header">
+            <div class="logo">MAILMIND <span>AI</span></div>
+
+            <button onclick="window.location.href='dashboard.html'">
+                Dashboard
+            </button>
+        </header>
+
+        <main class="dashboard-content">
+
+            <h1>Email Inbox</h1>
+            <p>View your emails and AI-powered analysis.</p>
+
+            <div class="email-controls">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search emails..."
+                >
+
+                <select id="priorityFilter">
+                    <option value="All">All Priorities</option>
+                    <option value="Critical">Critical</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+
+                <select id="categoryFilter">
+                    <option value="All">All Categories</option>
+                    <option value="Job">Job</option>
+                    <option value="Education">Education</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Promotion">Promotion</option>
+                    <option value="Other">Other</option>
+                </select>
+
+            </div>
+
+            <div id="emailList">
+                <p>Loading emails...</p>
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="js/emails.js"></script>
+
+</body>
+</html>
